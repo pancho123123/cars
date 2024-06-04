@@ -1,7 +1,5 @@
 import pygame, random
 from random import randint
-from pathlib import Path
-
 
 WIDTH = 800
 HEIGHT = 650
@@ -17,9 +15,6 @@ pygame.mixer.init()
 screen = pygame.display.set_mode((WIDTH, HEIGHT))
 pygame.display.set_caption("Cars")
 clock = pygame.time.Clock()
-current_path = Path.cwd()
-file_path = current_path / 'highscore.txt'
-
 
 def draw_text1(surface, text, size, x, y):
 	font = pygame.font.SysFont("serif", size)
@@ -110,44 +105,33 @@ class Cars(pygame.sprite.Sprite):
 		self.rect.x = random.randrange(WIDTH + self.rect.width, WIDTH * 2 )
 		self.y_list = [80,210,340,470]
 		self.rect.y = random.choice(self.y_list)
-		
 		self.speedy = 0
 		self.speedx = randint(-7,-2)
 
 	def update(self):
-		#self.rect.y += self.speedy
 		self.rect.x += self.speedx
 		if self.rect.left < -250:
 			self.image = random.choice(cars_images)
 			self.image.set_colorkey(WHITE)
 			self.rect.x = random.randrange(WIDTH + self.rect.width, WIDTH * 2 )
 			self.rect.y = random.choice(self.y_list)
-			self.speedy = randint(-7,-2)
 
 class Gas(pygame.sprite.Sprite):
-	
 	def __init__(self):
 		super().__init__()
-		self.image = gas_images[0]
+		self.image = pygame.image.load("img/gas.png").convert()
 		self.image.set_colorkey(WHITE)
 		self.rect = self.image.get_rect()
 		self.rect.x = random.randrange(WIDTH + self.rect.width, WIDTH * 3//2 )
 		self.ng_list = [120, 250, 380, 510]
 		self.rect.y = random.choice(self.ng_list)
-		self.speedy = 0
 		self.speedx = -5
 		
-    
 	def update(self):
-		
 		self.rect.x += self.speedx
-		
 		if self.rect.left < -self.rect.width:
-			
 			self.rect.x = random.randrange(WIDTH + self.rect.width, WIDTH * 3//2 )
 			self.rect.y = random.choice(self.ng_list)
-			
-			self.speedy = -5
 
 class Gold(pygame.sprite.Sprite):
 	
@@ -159,20 +143,13 @@ class Gold(pygame.sprite.Sprite):
 		self.rect.x = random.randrange(WIDTH + self.rect.width, WIDTH * 3//2 )
 		self.ngo_list = [110, 240, 370, 500]
 		self.rect.y = random.choice(self.ngo_list)
-		self.speedy = 0
 		self.speedx = -5
 		
-    
 	def update(self):
-		
 		self.rect.x += self.speedx
-		
 		if self.rect.left < -self.rect.width:
-			
 			self.rect.x = random.randrange(WIDTH + self.rect.width, WIDTH * 3//2 )
 			self.rect.y = random.choice(self.ngo_list)
-			
-			self.speedy = -5
 
 class Objects1(pygame.sprite.Sprite):
 	def __init__(self):
@@ -183,8 +160,6 @@ class Objects1(pygame.sprite.Sprite):
 		self.rect.x = (WIDTH + self.rect.width)
 		self.y21_list = [0,1,2,3,4,5]
 		self.rect.y = random.choice(self.y21_list)
-		
-		self.speedy = 0
 		self.speedx = -5
 
 	def update(self):
@@ -195,7 +170,6 @@ class Objects1(pygame.sprite.Sprite):
 			self.image.set_colorkey(GREEN2)
 			self.rect.x = (WIDTH + self.rect.width)
 			self.rect.y = random.choice(self.y21_list)
-			self.speedx = -5
 
 class Objects2(pygame.sprite.Sprite):
 	def __init__(self):
@@ -206,19 +180,15 @@ class Objects2(pygame.sprite.Sprite):
 		self.rect.x = (WIDTH + self.rect.width)
 		self.y22_list = [580,585,586,587,588,589, 590]
 		self.rect.y = random.choice(self.y22_list)
-		
-		self.speedy = 0
 		self.speedx = -5
 
 	def update(self):
-		#self.rect.y += self.speedy
 		self.rect.x += self.speedx
 		if self.rect.left < -40:
 			self.image = random.choice(obj_images)
 			self.image.set_colorkey(GREEN2)
 			self.rect.x = (WIDTH + self.rect.width)
 			self.rect.y = random.choice(self.y22_list)
-			self.speedx = -5
 
 class Objects3(pygame.sprite.Sprite):
 	def __init__(self):
@@ -229,20 +199,15 @@ class Objects3(pygame.sprite.Sprite):
 		self.rect.x = randint((WIDTH + self.rect.width),(WIDTH * 2))
 		self.nva_list = [0,1,2,3,4,5]
 		self.rect.y = random.choice(self.nva_list)
-		
-		self.speedy = 0
 		self.speedx = -5
 
 	def update(self):
-		
 		self.rect.x += self.speedx
 		if self.rect.left < -self.rect.width:
 			self.image = random.choice(obj_images)
 			self.image.set_colorkey(GREEN2)
 			self.rect.x = randint((WIDTH + self.rect.width),(WIDTH + 3 * self.rect.width))
 			self.rect.y = random.choice(self.nva_list)
-			
-			self.speedx = -5
 
 class Objects4(pygame.sprite.Sprite):
 	def __init__(self):
@@ -253,20 +218,15 @@ class Objects4(pygame.sprite.Sprite):
 		self.rect.x =randint((WIDTH + self.rect.width),(WIDTH * 2))
 		self.nvb_list = [585, 586, 587, 588, 589, 590]
 		self.rect.y = random.choice(self.nvb_list)
-		
-		self.speedy = 0
 		self.speedx = -5
 
 	def update(self):
-		
 		self.rect.x += self.speedx
 		if self.rect.left < -self.rect.width:
 			self.image = random.choice(obj_images)
 			self.image.set_colorkey(GREEN2)
 			self.rect.x = randint((WIDTH + self.rect.width),(WIDTH * 2))
 			self.rect.y = random.choice(self.nvb_list)
-			
-			self.speedx = -5
 
 class Explosion(pygame.sprite.Sprite):
 	def __init__(self, center):
@@ -311,19 +271,20 @@ def show_go_screen():
 				if event.key == pygame.K_q:
 					waiting = False
 
-def get_high_score():
-	with open(file_path,'r') as file:
-		return file.read()
+with open("data3.txt",'r') as file:
+		high_score = int(file.read())
 
 def show_game_over_screen():
 	screen.blit(background, [0,0])
-	if highest_score <= player.score:
-		draw_text1(screen, "¡high score!", 60, WIDTH  // 2, HEIGHT * 1/4)
-		draw_text1(screen, "score: "+str(player.score), 30, WIDTH // 2, HEIGHT // 2)
-		draw_text1(screen, "Press Q", 20, WIDTH // 2, HEIGHT * 4/5)
-	else:
-		draw_text1(screen, "score: "+str(player.score), 60, WIDTH // 2, HEIGHT * 1/3)
-		draw_text1(screen, "Press Q", 20, WIDTH // 2, HEIGHT * 2/3)
+	with open("data3.txt", mode="r") as file:
+		high_score = int(file.read())
+		if high_score <= player.score:
+			draw_text1(screen, "¡high score!", 60, WIDTH  // 2, HEIGHT * 1/4)
+			draw_text1(screen, "score: "+str(player.score), 30, WIDTH // 2, HEIGHT // 2)
+			draw_text1(screen, "Press Q", 20, WIDTH // 2, HEIGHT * 4/5)
+		else:
+			draw_text1(screen, "score: "+str(player.score), 60, WIDTH // 2, HEIGHT * 1/3)
+			draw_text1(screen, "Press Q", 20, WIDTH // 2, HEIGHT * 2/3)
 
 	pygame.display.flip()
 	waiting = True
@@ -366,13 +327,8 @@ for img in obj_list:
 gold_images = []
 gold_list = ["img/gol.png", "img/gold.png"]
 
-gas_images = []
-gas_list = ["img/gas.png"]
 for img in gold_list:
 	gold_images.append(pygame.image.load(img).convert())
-
-for img in gas_list:
-	gas_images.append(pygame.image.load(img).convert())
 
 # Cargar imagen de fondo
 fnd_images = []
@@ -383,14 +339,6 @@ for img in fnd_list:
 
 background = pygame.image.load("img/fond11.png").convert()
 
-
-### high score
-
-try:
-	highest_score = int(get_high_score())
-except:
-	highest_score = 0
-
 game_over = False
 running = True
 start = True
@@ -399,7 +347,10 @@ while running:
 	if game_over:
 
 		show_game_over_screen()
-
+		if player.score > high_score:
+			high_score = player.score
+			with open("data3.txt",mode="w") as file:
+				file.write(str(player.score))
 		game_over = False
 		fnd()
 		all_sprites = pygame.sprite.Group()
@@ -412,7 +363,6 @@ while running:
 		all_sprites.add(player)
 		for i in range(randint(3,5)):
 			car = Cars()
-			
 			all_sprites.add(car)
 			cars_list.add(car)		
 		
@@ -452,7 +402,6 @@ while running:
 		all_sprites.add(player)
 		for i in range(randint(3,5)):
 			car = Cars()
-			
 			all_sprites.add(car)
 			cars_list.add(car)		
 		
@@ -477,13 +426,12 @@ while running:
 
 		player.score = 0
 
-
 	clock.tick(60)
 	for event in pygame.event.get():
 		if event.type == pygame.QUIT:
 			running = False
-
-		
+			pygame.quit()
+			sys.exit()
 
 	fnd()
 	all_sprites.update()
@@ -498,19 +446,15 @@ while running:
 	# Checar colisiones - jugador - gas
 	hits = pygame.sprite.spritecollide(player, gas_list, True)
 	for hit in hits:
-		
 		player.gas += randint(20,40)
 		player.score += 50
 		gas = Gas()
 		all_sprites.add(gas)
 		gas_list.add(gas)
 
-	
 	# Checar colisiones - jugador - gold
 	hits = pygame.sprite.spritecollide(player, gold_list, True)
 	for hit in hits:
-		
-		
 		player.score += randint(50,100)
 		gold = Gold()
 		all_sprites.add(gold)
@@ -535,13 +479,12 @@ while running:
 
 	#Marcador
 	draw_text1(screen, str(player.score), 25, WIDTH // 2, 10)
-
+	draw_text1(screen, str(high_score), 25, WIDTH *8//10, 10)
 	# Escudo.
 	draw_shield_bar(screen, 5, 5, player.shield)
 	draw_text2(screen, str(int(player.shield)) + "/100", 10, 55, 6)
 	draw_gas_bar(screen, 5, 20, player.gas)
 	draw_text1(screen, str(int(player.gas)) + "/100", 10, 55, 21)
-	#draw_gas_bar(screen, 5, 20, player.gas)
 
 	pygame.display.flip()
 pygame.quit()	
