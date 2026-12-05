@@ -436,7 +436,6 @@ while running:
             gold_list.add(gold)
         player.score = 0
         
-    clock.tick(60)
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
